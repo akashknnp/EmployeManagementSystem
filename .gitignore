@@ -1,0 +1,17 @@
+# Spring Boot
+Backend/target/
+Backend/.mvn/
+Backend/.idea/
+Backend/*.iml
+
+# React/Vite
+Frontend/node_modules/
+Frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
