@@ -1,0 +1,29 @@
+services:
+  mysql-db:
+    image: mysql:8
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: employeemanagement
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    image: employeemanagement-backend:v1
+    container_name: employee-backend
+    depends_on:
+      - mysql-db
+    restart: always
+    environment:
+      DB_URL: jdbc:mysql://mysql-db:3306/employeemanagement?allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      APP_USERNAME: akash
+      APP_PASSWORD: akash@303
+    ports:
+      - "9090:8081"
+
+volumes:
+  mysql_data:
